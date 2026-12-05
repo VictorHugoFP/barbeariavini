@@ -8,7 +8,6 @@
     <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon">
-    <link rel="manifest" href="./favicon/site.webmanifest">
     <meta name="theme-color" content="#030303">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -178,19 +177,7 @@
         }
     </style>
 </head>
-<script>
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js')
-                .then(registration => {
-                    console.log('PWA registrado:', registration.scope);
-                })
-                .catch(error => {
-                    console.error('Erro ao registrar PWA:', error);
-                });
-        });
-    }
-</script>
+
 
 <body class="min-h-screen text-white antialiased">
     <div id="app" class="min-h-screen">
@@ -1391,6 +1378,19 @@
             deferredInstallPrompt = null;
         });
 
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(registration => {
+                        console.log('PWA registrado:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.error('Erro ao registrar PWA:', error);
+                    });
+            });
+        }
     </script>
 
 </body>
