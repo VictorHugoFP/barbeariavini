@@ -1,0 +1,23 @@
+{
+    "name": "Barbearia — Vini Ducort",
+    "short_name": "Barbearia",
+    "description": "Sistema de controle da barbearia",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#030303",
+    "theme_color": "#030303",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "./favicon/android-chrome-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "./favicon/android-chrome-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
