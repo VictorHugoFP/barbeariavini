@@ -178,6 +178,19 @@
         }
     </style>
 </head>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js')
+                .then(registration => {
+                    console.log('PWA registrado:', registration.scope);
+                })
+                .catch(error => {
+                    console.error('Erro ao registrar PWA:', error);
+                });
+        });
+    }
+</script>
 
 <body class="min-h-screen text-white antialiased">
     <div id="app" class="min-h-screen">
@@ -198,6 +211,15 @@
                     </div>
                 </div>
             </header>
+            <div class="mx-4 mb-4">
+                <button id="installApp"
+                    class="hidden w-full rounded-xl bg-white/10 border border-white/10 px-4 py-3 text-sm font-bold text-white flex items-center justify-center gap-2">
+
+                    <i data-lucide="download" class="w-5 h-5 text-white"></i>
+                    Instalar aplicativo
+
+                </button>
+            </div>
 
             <!-- HOME -->
             <section id="homeView" class="px-4 pb-28">
@@ -1325,7 +1347,52 @@
                     });
             });
         }
+
+        let deferredInstallPrompt = null;
+
+        const installButton = document.getElementById('installApp');
+
+        // Registra o Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .catch(error => console.error('Erro no Service Worker:', error));
+            });
+        }
+
+        // Detecta quando o navegador permite instalar
+        window.addEventListener('beforeinstallprompt', event => {
+            event.preventDefault();
+
+            deferredInstallPrompt = event;
+
+            installButton.classList.remove('hidden');
+        });
+
+        // Clique para instalar
+        installButton.addEventListener('click', async () => {
+            if (!deferredInstallPrompt) return;
+
+            deferredInstallPrompt.prompt();
+
+            const result = await deferredInstallPrompt.userChoice;
+
+            if (result.outcome === 'accepted') {
+                console.log('Aplicativo instalado!');
+            }
+
+            deferredInstallPrompt = null;
+            installButton.classList.add('hidden');
+        });
+
+        // Detecta instalação concluída
+        window.addEventListener('appinstalled', () => {
+            installButton.classList.add('hidden');
+            deferredInstallPrompt = null;
+        });
+
     </script>
+
 </body>
 
 </html>
